@@ -1,0 +1,32 @@
+{
+  "name": "leaflet-popup-with-direction",
+  "version": "1.0.0",
+  "description": "### What it does",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc --build",
+    "watch": "tsc --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dionenak/leaflet-popup-with-direction.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/dionenak/leaflet-popup-with-direction/issues"
+  },
+  "homepage": "https://github.com/dionenak/leaflet-popup-with-direction#readme",
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}
