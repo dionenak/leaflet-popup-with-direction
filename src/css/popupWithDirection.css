@@ -1,20 +1,22 @@
-/* Rrose layout */
 
-.leaflet-rrose {
+/* PopupWithDirection layout */
+
+.leaflet-popupWithDirection {
     position: absolute;
     text-align: center;
 }
 
-.leaflet-rrose-content-wrapper {
+.leaflet-popupWithDirection-content-wrapper {
+    position:relative;
     padding: 1px;
     text-align: left;
 }
 
-.leaflet-rrose-content {
+.leaflet-popupWithDirection-content {
     margin: 14px 20px;
 }
 
-.leaflet-rrose-tip-container {
+.leaflet-popupWithDirection-tip-container {
     margin: 0 auto;
     width: 40px;
     height: 20px;
@@ -22,15 +24,15 @@
     overflow: hidden;
 }
 
-.leaflet-rrose-tip-container-se, .leaflet-rrose-tip-container-ne {
+.leaflet-popupWithDirection-tip-container-se, .leaflet-popupWithDirection-tip-container-ne {
     margin-left: 0;
 }
 
-.leaflet-rrose-tip-container-sw, .leaflet-rrose-tip-container-nw {
+.leaflet-popupWithDirection-tip-container-sw, .leaflet-popupWithDirection-tip-container-nw {
     margin-right: 0;
 }
 
-.leaflet-rrose-tip {
+.leaflet-popupWithDirection-tip {
     width: 15px;
     height: 15px;
     padding: 1px;
@@ -42,33 +44,26 @@
     transform: rotate(45deg);
 }
 
-.leaflet-rrose-tip-n {
-    margin: -8px auto 0;
-}
 
-.leaflet-rrose-tip-s {
-    margin: 11px auto 0;
-}
-
-.leaflet-rrose-tip-se {
+.leaflet-popupWithDirection-tip-se {
     margin: 11px 11px 11px -8px; overflow: hidden;
 }
 
-.leaflet-rrose-tip-sw {
+.leaflet-popupWithDirection-tip-sw {
     margin: 11px 11px 11px 32px; overflow: hidden;
 }
 
-.leaflet-rrose-tip-ne {
+.leaflet-popupWithDirection-tip-ne {
     margin: -8px 11px 11px -8px; overflow: hidden;
 }
 
-.leaflet-rrose-tip-nw {
+.leaflet-popupWithDirection-tip-nw {
     margin: -8px 11px 11px 32px; overflow: hidden;
 }
 
-a.leaflet-rrose-close-button {
+a.leaflet-popupWithDirection-close-button {
     position: absolute;
-    top: 0;
+    top: 2px;
     right: 0;
     padding: 4px 5px 0 0;
     text-align: center;
@@ -80,23 +75,22 @@ a.leaflet-rrose-close-button {
     font-weight: bold;
 }
 
-a.leaflet-rrose-close-button:hover {
+a.leaflet-popupWithDirection-close-button:hover {
     color: #999;
 }
 
-.leaflet-rrose-content p {
+a.leaflet-popupWithDirection-close-button-s {
+    top: 20px;
+}
+
+.leaflet-popupWithDirection-content p {
     margin: 18px 0;
 }
 
-.leaflet-rrose-scrolled {
-    overflow: auto;
-    border-bottom: 1px solid #ddd;
-    border-top: 1px solid #ddd;
-}
 
 /* Visual appearance */
 
-.leaflet-rrose-content-wrapper, .leaflet-rrose-tip {
+.leaflet-popupWithDirection-content-wrapper, .leaflet-popupWithDirection-tip {
     background: white;
 
     box-shadow: 0 3px 10px #888;
@@ -104,36 +98,28 @@ a.leaflet-rrose-close-button:hover {
     -webkit-box-shadow: 0 3px 14px #999;
 }
 
-.leaflet-rrose-content-wrapper {
-    -moz-border-radius:    20px;
-    -webkit-border-radius: 20px;
-    border-radius:         20px;
-}
 
-.leaflet-rrose-content-wrapper-se {
+.leaflet-popupWithDirection-content-wrapper-se {
     -moz-border-radius:    0 20px 20px 20px;
     -webkit-border-radius: 0 20px 20px 20px;
     border-radius:         0 20px 20px 20px;
 }
 
-.leaflet-rrose-content-wrapper-sw {
+.leaflet-popupWithDirection-content-wrapper-sw {
     -moz-border-radius:    20px 0 20px 20px;
     -webkit-border-radius: 20px 0 20px 20px;
     border-radius:         20px 0 20px 20px;
 }
 
-.leaflet-rrose-content-wrapper-nw, .leaflet-rrose-content-wrapper-w {
+.leaflet-popupWithDirection-content-wrapper-nw {
     -moz-border-radius:    20px 20px 0 20px;
     -webkit-border-radius: 20px 20px 0 20px;
     border-radius:         20px 20px 0 20px;
 }
 
-.leaflet-rrose-content-wrapper-ne, .leaflet-rrose-content-wrapper-e {
+.leaflet-popupWithDirection-content-wrapper-ne {
     -moz-border-radius:    20px 20px 20px 0;
     -webkit-border-radius: 20px 20px 20px 0;
     border-radius:         20px 20px 20px 0;
 }
 
-.leaflet-rrose-content {
-    font: 12px/1.4 "Helvetica Neue", Arial, Helvetica, sans-serif;
-}
