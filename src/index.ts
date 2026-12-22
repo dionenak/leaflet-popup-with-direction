@@ -1,1 +1,1 @@
-export { PopupWithDirection } from "./popup-with-direction.js";
+export { PopupWithDirection } from "./popupWithDirection.js";

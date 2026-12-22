@@ -11,4 +11,4 @@ interface PopupWithDirectionConstructor {
 }
 export declare const PopupWithDirection: PopupWithDirectionConstructor;
 export {};
-//# sourceMappingURL=popup-with-direction.d.ts.map
+//# sourceMappingURL=popupWithDirection.d.ts.map
