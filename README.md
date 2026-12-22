@@ -10,7 +10,7 @@ This code is an slightly changed version of Rrose plugin, using additional featu
 ##### Css
 
 You can either
-- copy-paste the css file (`src/css/popup-with-direction.css`) to your local repository OR
+- copy-paste the css file (`src/css/popupWithDirection.css`) to your local repository OR
 - install the package through npm:
   ```shell
 
@@ -18,7 +18,7 @@ You can either
   ```
   and import the css: 
   ```javascript
-  import 'leaflet-popup-with-direction/src/css/popup-with-direction.css';
+  import 'leaflet-popup-with-direction/src/css/popupWithDirection.css';
   ```
 
 ##### Pop-up with direction
