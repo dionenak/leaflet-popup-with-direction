@@ -1,19 +1,18 @@
-import { DomEvent, DomUtil, Point, Popup, type PopupOptions } from "leaflet";
-
-interface PopupWithDirectionOptions extends PopupOptions {
-  offsetOfCenter?: Point;
-  offset?: Point;
+import * as L from "leaflet";
+interface PopupWithDirectionOptions extends L.PopupOptions {
+  offsetOfCenter?: L.Point;
+  offset?: L.Point;
 }
 
-interface PopupWithDirection extends Popup {
-  setOffsetOfCenter(point: Point): this;
+interface PopupWithDirection extends L.Popup {
+  setOffsetOfCenter(point: L.Point): this;
 }
 
 interface PopupWithDirectionConstructor {
   new (options?: PopupWithDirectionOptions): PopupWithDirection;
 }
 
-export const PopupWithDirection = Popup.extend({
+export const PopupWithDirection = L.Popup.extend({
   _containerPrefix: "leaflet-popupWithDirection",
   options: {
     /**
@@ -23,7 +22,7 @@ export const PopupWithDirection = Popup.extend({
      * the center of map in other parts of leaflet code.
      * It is used only for setting the direction of the popups.
      */
-    offsetOfCenter: new Point(0, 0),
+    offsetOfCenter: new L.Point(0, 0),
 
     /**
      * Offset of popup:
@@ -33,7 +32,7 @@ export const PopupWithDirection = Popup.extend({
      * Also, we want the point (0,-10) as default for the popup-with-direction to work nicely.
      * We can always change this number during instantiation.
      */
-    offset: new Point(0, -10),
+    offset: new L.Point(0, -10),
   } satisfies PopupWithDirectionOptions as PopupWithDirectionOptions,
   /**
    * Set offsetting of center for the popup creation based on a pixel point.
@@ -53,13 +52,13 @@ export const PopupWithDirection = Popup.extend({
    *
    *
    */
-  setOffsetOfCenter(point: Point): void {
+  setOffsetOfCenter(point: L.Point): void {
     this.options.offsetOfCenter = point;
     return this;
   },
 
   _initLayout: function () {
-    this._container = DomUtil.create(
+    this._container = L.DomUtil.create(
       "div",
       this._containerPrefix +
         " " +
@@ -83,37 +82,37 @@ export const PopupWithDirection = Popup.extend({
       this._createClassName("-tip", { position: true });
     //The order of instantiation plays a role in how the pop up will look like.
     if (this.options.position.startsWith("s")) {
-      this._tipContainer = DomUtil.create(
+      this._tipContainer = L.DomUtil.create(
         "div",
         tipContainerClasses,
         this._container,
       );
-      this._wrapper = DomUtil.create(
+      this._wrapper = L.DomUtil.create(
         "div",
         contentWrapperClasses,
         this._container,
       );
     } else {
-      this._wrapper = DomUtil.create(
+      this._wrapper = L.DomUtil.create(
         "div",
         contentWrapperClasses,
         this._container,
       );
-      this._tipContainer = DomUtil.create(
+      this._tipContainer = L.DomUtil.create(
         "div",
         tipContainerClasses,
         this._container,
       );
     }
-    this._contentNode = DomUtil.create(
+    this._contentNode = L.DomUtil.create(
       "div",
       this._createClassName("-content"),
       this._wrapper,
     );
-    this._tip = DomUtil.create("div", tipClasses, this._tipContainer);
+    this._tip = L.DomUtil.create("div", tipClasses, this._tipContainer);
 
-    DomEvent.disableClickPropagation(this._wrapper);
-    DomEvent.disableScrollPropagation(this._container);
+    L.DomEvent.disableClickPropagation(this._wrapper);
+    L.DomEvent.disableScrollPropagation(this._container);
     this._setCloseButton();
   },
 
@@ -121,7 +120,7 @@ export const PopupWithDirection = Popup.extend({
     const pos = this._map.latLngToLayerPoint(this._latlng);
     const offset = this.options.offset;
 
-    DomUtil.setPosition(this._container, pos);
+    L.DomUtil.setPosition(this._container, pos);
 
     this._containerBottom = this.options.position.startsWith("s")
       ? -this._container.offsetHeight + offset.y
@@ -162,7 +161,7 @@ export const PopupWithDirection = Popup.extend({
       if (this.options.position.startsWith("s")) {
         closeButtonClass += " " + this._createClassName("-close-button-s");
       }
-      this._closeButton = DomUtil.create(
+      this._closeButton = L.DomUtil.create(
         "a",
         closeButtonClass,
         this._container,
